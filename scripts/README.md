@@ -50,7 +50,8 @@ The regional source tables contain 89, 63 and 369 rows respectively.
 Merchant Taylors' School (Northwood), Holy Rood (Watford) and Queenborough
 are excluded because their register locations are outside London. The London
 Oratory School appears in both primary and secondary tables but has one marker
-and both phase memberships.
+and both phase memberships. Including the specialist tables, the snapshot has
+537 distinct London schools and 547 ranking memberships.
 
 Each school retains its table memberships, ranks (including ties), and
 table-specific exam results. A national rank is within its named table, not a
