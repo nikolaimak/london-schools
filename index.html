@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>London Selective Schools Map</title>
+    <title>London Schools Map</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
@@ -124,6 +124,14 @@
                 </div>
             </div>
             <div class="filter-group">
+                <div class="filter-group-title">School phase</div>
+                <div class="btn-row">
+                    <button class="filter-btn active" data-group="phase" data-value="secondary">Secondary</button>
+                    <button class="filter-btn" data-group="phase" data-value="primary">Primary</button>
+                    <button class="filter-btn" data-group="phase" data-value="sixth">Sixth-form college</button>
+                </div>
+            </div>
+            <div class="filter-group">
                 <div class="filter-group-title">School type</div>
                 <div class="btn-row">
                     <button class="filter-btn active" data-group="type" data-value="grammar" style="--c:#2ecc40;--bg:#d5f5e3;--tc:#1e8449;">Grammar</button>
@@ -136,6 +144,7 @@
                 <div class="filter-group-title">Extra filters</div>
                 <div class="btn-row">
                     <button class="filter-btn" id="f-top80" style="--c:#d35400;--bg:#fdebd0;--tc:#9c640c;">Top 80 only</button>
+                    <button class="filter-btn" id="f-times" style="--c:#34495e;--bg:#eaf2f8;--tc:#2c3e50;">Times only</button>
                     <button class="filter-btn" id="f-free" style="--c:#27ae60;--bg:#d5f5e3;--tc:#1e8449;">Free only</button>
                 </div>
             </div>
@@ -158,20 +167,25 @@
             <h5>School types</h5>
             <ul>
                 <li><span class="info-color" style="background:#2ecc40"></span><strong>Grammar</strong> - fully selective state schools. Entry by <a href="https://en.wikipedia.org/wiki/Eleven-plus" target="_blank">11+ exam</a> only. Free. London has <a href="https://en.wikipedia.org/wiki/List_of_grammar_schools_in_England" target="_blank">19 per statute</a>, all shown.</li>
-                <li><span class="info-color" style="background:#0074d9"></span><strong>Non-selective (Top 80)</strong> - comprehensive schools that made the <a href="https://www.telegraph.co.uk/education-and-careers/2024/01/18/top-80-schools-oxbridge-offers/" target="_blank">Oxbridge Top 80 list</a>. Formally non-selective, but often use faith criteria, banding, or interviews that effectively select.</li>
-                <li><span class="info-color" style="background:#ff851b"></span><strong>Semi-selective</strong> - state schools that select 10-33% of intake by ability or aptitude. The rest admitted by distance/faith. Free. List based on <a href="https://en.wikipedia.org/wiki/Partially_selective_school_(England)" target="_blank">pre-1997 statutory arrangements</a> + <a href="https://www.gov.uk/government/publications/school-admissions-code--2" target="_blank">known aptitude selectors</a>.</li>
-                <li><span class="info-color" style="background:rgb(200,150,220)"></span><strong>Independent</strong> - private fee-paying schools (<a href="https://en.wikipedia.org/wiki/Independent_school_(United_Kingdom)" target="_blank">ISC members</a>). Colour intensity = fee level (£28k-£64k/year).</li>
+                <li><span class="info-color" style="background:#0074d9"></span><strong>Non-selective</strong> - state schools from the <a href="https://www.telegraph.co.uk/education-and-careers/2024/01/18/top-80-schools-oxbridge-offers/" target="_blank">Oxbridge Top 80 list</a> or Times Parent Power. Some use faith criteria, banding, or aptitude admissions.</li>
+                <li><span class="info-color" style="background:#ff851b"></span><strong>Semi-selective</strong> - state schools that select part of their intake by ability or aptitude. Free. List based on <a href="https://en.wikipedia.org/wiki/Partially_selective_school_(England)" target="_blank">pre-1997 statutory arrangements</a>, <a href="https://www.gov.uk/government/publications/school-admissions-code--2" target="_blank">known aptitude selectors</a> and Times classifications.</li>
+                <li><span class="info-color" style="background:rgb(200,150,220)"></span><strong>Independent</strong> - private fee-paying schools. Colour intensity = known fee level (£28k-£64k/year); grey = fee not verified.</li>
             </ul>
 
             <h5>Oxbridge Top 80</h5>
             <p>Schools ranked by combined <a href="https://www.ox.ac.uk/about/facts-and-figures/" target="_blank">Oxford</a> + <a href="https://www.undergraduate.study.cam.ac.uk/apply/statistics" target="_blank">Cambridge</a> offers (most recent published data). Larger dots = in the Top 80. Rank, offer count, and percentage shown in popup.</p>
 
+            <h5>Sunday Times Parent Power 2027</h5>
+            <p>London entries from the full <a href="https://www.thetimes.com/best-schools-league-table" target="_blank" rel="noopener noreferrer">Parent Power tables</a>, including primary, secondary, IB, schools without sixth forms and sixth-form colleges. Secondary schools are shown by default; use School phase to see the other lists. “Times only” intersects with the other filters.</p>
+            <p>Popups distinguish each Times table and its national and London ranks from the unrelated Oxbridge ranking. Schools appearing in several lists have one marker. Exam results are percentages unless labelled otherwise; a dash means unavailable.</p>
+            <p>Times profiles require sign-in, so school-register data supplies addresses and ages instead. Each popup links to its detail source and snapshot date; older details may have changed. Missing fees and entry requirements are not estimated.</p>
+
             <h5>Completeness</h5>
             <ul>
                 <li><strong>Grammar:</strong> Complete - all 19 London grammar schools per <a href="https://www.legislation.gov.uk/uksi/1998/2219/contents/made" target="_blank">statutory designation</a>.</li>
                 <li><strong>Semi-selective:</strong> All from the <a href="https://en.wikipedia.org/wiki/Partially_selective_school_(England)" target="_blank">statutory list</a> (pre-1997 arrangements preserved by law) + well-known aptitude selectors. Not every academy with a 10% aptitude band is listed - there are dozens more.</li>
-                <li><strong>Non-selective:</strong> Only those that made the Oxbridge Top 80.</li>
-                <li><strong>Independent:</strong> Only those in the Oxbridge Top 80. Many more exist.</li>
+                <li><strong>Non-selective:</strong> Oxbridge Top 80 or Times Parent Power.</li>
+                <li><strong>Independent:</strong> Oxbridge Top 80 or Times Parent Power. Many more exist.</li>
             </ul>
 
             <h5>Entry points</h5>
@@ -202,6 +216,7 @@
             <span class="legend-item"><span class="legend-dot" style="background:#ffc04d"></span>Semi-sel.</span>
             <span class="legend-item"><span class="legend-dot" style="background:#0074d9"></span>Non-selective</span>
             <span class="legend-item"><span class="legend-dot" style="background:rgb(200,150,220)"></span>Independent <span style="color:rgb(200,150,220)">£28k</span>-<span style="color:rgb(120,30,180)">£64k</span></span>
+            <span class="legend-item"><span class="legend-dot" style="background:#999"></span>Fee not verified</span>
             <span class="legend-item" style="color:#aaa">● larger = Top 80</span>
         </div>
         <div class="legend-row" id="commute-legend" style="display:none">
@@ -224,6 +239,7 @@
         </div>
     </div>
     <div style="position:fixed;bottom:4px;right:10px;font-size:9px;z-index:1001;"><a href="https://github.com/nikolaimak/london-schools" target="_blank" style="opacity:0.4;" title="Source on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="#333"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+    <script src="times-schools.js"></script>
     <script>
         const map = L.map('map', { zoomControl: false }).setView([51.48, -0.10], 11);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -231,7 +247,7 @@
             maxZoom: 18
         }).addTo(map);
 
-        const schools = [
+        const existingSchools = [
             // === GRAMMAR - TOP 80 ===
             { name: "Queen Elizabeth's School, Barnet", type: "grammar", gender: "boys", top80: true, free: true, entry: "11+", rank: 9, offers: 47, pct: "44%", lat: 51.65575814, lng: -0.21252727 },
             { name: "St Olave's Grammar School", type: "grammar", gender: "boys", top80: true, free: true, entry: "11+, 16+ (girls)", rank: 15, offers: 39, pct: "35%", lat: 51.36642028, lng: 0.10393171, note: "Co-ed 6th form" },
@@ -298,10 +314,61 @@
             { name: "Archbishop Tenison's School", type: "partial", gender: "boys", top80: false, free: true, entry: "11+", lat: 51.483, lng: -0.116, note: "Weighted banding" },
         ];
 
+        function mergeTimesSchools(existing, timesData) {
+            const merged = existing.map(s => ({ ...s, phase: 'secondary' }));
+            const byName = new Map(merged.map(s => [s.name, s]));
+            timesData.schools.forEach(s => {
+                const match = byName.get(s.existingName);
+                if (match) {
+                    Object.assign(match, {
+                        ...s, ...match, times: s.rankings,
+                        phases: [...new Set([match.phase, ...(s.phases || [s.phase])])]
+                    });
+                } else {
+                    const added = { ...s, top80: false, times: s.rankings };
+                    merged.push(added);
+                }
+            });
+            return merged;
+        }
+
+        const schools = mergeTimesSchools(existingSchools, timesSchoolData);
+        const timesTables = new Map(timesSchoolData.tables.map(t => [t.id, t]));
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[c]);
+        }
+
+        function timesPopup(school) {
+            if (!school.times) return '';
+            let html = '<p><strong>Sunday Times Parent Power ' + timesSchoolData.edition + '</strong></p>';
+            school.times.forEach(ranking => {
+                const table = timesTables.get(ranking.table);
+                html += '<p><a href="' + escapeHtml(table.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(table.label) + '</a>: ';
+                html += (ranking.nationalRank ? 'London #' + escapeHtml(ranking.rank) + ' · National #' + escapeHtml(ranking.nationalRank) : 'National #' + escapeHtml(ranking.rank)) + '</p>';
+                ranking.results.forEach(result => {
+                    html += '<p>' + escapeHtml(result.label) + ': ' + escapeHtml(result.value) + '</p>';
+                });
+            });
+            if (school.address) html += '<p><strong>Address:</strong> ' + escapeHtml(school.address) + '</p>';
+            if (school.ageRange) html += '<p><strong>Ages:</strong> ' + escapeHtml(school.ageRange) + '</p>';
+            if (!school.free && !school.fee) html += '<p class="fee">Fee-paying · fees not verified</p>';
+            if (!school.entry) html += '<p class="entry">Entry requirements: check with school</p>';
+            if (school.detailsSource) {
+                const links = school.detailsSource.split(';').map((url, i) =>
+                    '<a href="' + escapeHtml(url.trim()) + '" target="_blank" rel="noopener noreferrer">School details ' + (i + 1) + '</a>');
+                html += '<p>' + links.join(' · ') + ' (snapshot ' + escapeHtml(school.detailsDate) + ')</p>';
+            }
+            return html;
+        }
+
         // Color logic
         function getColor(school) {
             if (school.type === 'independent') {
-                const fee = school.fee || 33000;
+                if (!school.fee) return '#999';
+                const fee = school.fee;
                 const minFee = 28000, maxFee = 64000;
                 const t = Math.min(1, Math.max(0, (fee - minFee) / (maxFee - minFee)));
                 const r = Math.round(200 - t * 80);
@@ -321,13 +388,17 @@
 
         function getVisibleSchools() {
             const genderFilter = getActiveFilters('gender');
+            const phaseFilter = getActiveFilters('phase');
             const typeFilter = getActiveFilters('type');
             const top80Only = document.getElementById('f-top80').classList.contains('active');
+            const timesOnly = document.getElementById('f-times').classList.contains('active');
             const freeOnly = document.getElementById('f-free').classList.contains('active');
             return schools.map((s, i) => ({ ...s, _idx: i })).filter(s => {
                 if (!genderFilter.includes(s.gender)) return false;
+                if (!(s.phases || [s.phase]).some(phase => phaseFilter.includes(phase))) return false;
                 if (!typeFilter.includes(s.type)) return false;
                 if (top80Only && !s.top80) return false;
+                if (timesOnly && !s.times) return false;
                 if (freeOnly && !s.free) return false;
                 return true;
             });
@@ -348,16 +419,17 @@
                 }).addTo(map);
 
                 marker.on('click', function() {
-                    let ph = '<div class="popup-content"><h3>' + s.name + '</h3>';
-                    ph += '<p><strong>Type:</strong> ' + s.type + (s.note ? ' · ' + s.note : '') + '</p>';
-                    ph += '<p><strong>Gender:</strong> ' + s.gender + '</p>';
+                    let ph = '<div class="popup-content"><h3>' + escapeHtml(s.name) + '</h3>';
+                    ph += '<p><strong>Type:</strong> ' + escapeHtml(s.type) + (s.note ? ' · ' + escapeHtml(s.note) : '') + '</p>';
+                    ph += '<p><strong>Gender:</strong> ' + escapeHtml(s.gender) + '</p>';
                     if (s.rank) ph += '<p class="oxbridge">Oxbridge Top 80: #' + s.rank + ' - ' + s.offers + ' offers (' + s.pct + ')</p>';
                     if (s.fee) ph += '<p class="fee">£' + s.fee.toLocaleString() + '/year</p>';
-                    if (s.entry) ph += '<p class="entry">Entry: ' + s.entry + '</p>';
+                    if (s.entry) ph += '<p class="entry">Entry: ' + escapeHtml(s.entry) + '</p>';
+                    ph += timesPopup(s);
                     var cm = schoolCommute[s.name];
                     if (cm) ph += '<p><strong>🚇 Commute:</strong> ' + cm + ' min</p>';
                     ph += '</div>';
-                    marker.bindPopup(ph).openPopup();
+                    marker.bindPopup(ph, { maxHeight: 400 }).openPopup();
                 });
                 markers.push(marker);
                 markerMap[s._idx] = marker;
@@ -383,8 +455,10 @@
         function saveFilters() {
             const state = {
                 gender: getActiveFilters('gender'),
+                phase: getActiveFilters('phase'),
                 type: getActiveFilters('type'),
                 top80: document.getElementById('f-top80').classList.contains('active'),
+                times: document.getElementById('f-times').classList.contains('active'),
                 free: document.getElementById('f-free').classList.contains('active'),
                 prices: document.getElementById('f-prices').classList.contains('active'),
                 commute: document.getElementById('f-commute').classList.contains('active')
@@ -397,11 +471,12 @@
                 if (!raw) return;
                 const state = JSON.parse(raw);
                 document.querySelectorAll('.filter-btn[data-group]').forEach(btn => {
-                    const vals = state[btn.dataset.group] || [];
+                    const vals = state[btn.dataset.group] || (btn.dataset.group === 'phase' ? ['secondary'] : []);
                     btn.classList.toggle('active', vals.includes(btn.dataset.value));
                 });
                 if (state.top80) document.getElementById('f-top80').classList.add('active');
                 else document.getElementById('f-top80').classList.remove('active');
+                document.getElementById('f-times').classList.toggle('active', !!state.times);
                 if (state.free) document.getElementById('f-free').classList.add('active');
                 else document.getElementById('f-free').classList.remove('active');
                 if (state.prices) document.getElementById('f-prices').classList.add('active');
@@ -424,7 +499,7 @@
             btn.addEventListener('click', () => { btn.classList.toggle('active'); updateAll(); });
         });
 
-        ['f-top80', 'f-free'].forEach(id => {
+        ['f-top80', 'f-times', 'f-free'].forEach(id => {
             panelDiv.querySelector('#' + id).addEventListener('click', function() {
                 this.classList.toggle('active'); updateAll();
             });
