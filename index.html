@@ -124,14 +124,6 @@
                 </div>
             </div>
             <div class="filter-group">
-                <div class="filter-group-title">School phase</div>
-                <div class="btn-row">
-                    <button class="filter-btn active" data-group="phase" data-value="secondary">Secondary</button>
-                    <button class="filter-btn" data-group="phase" data-value="primary">Primary</button>
-                    <button class="filter-btn" data-group="phase" data-value="sixth">Sixth-form college</button>
-                </div>
-            </div>
-            <div class="filter-group">
                 <div class="filter-group-title">School type</div>
                 <div class="btn-row">
                     <button class="filter-btn active" data-group="type" data-value="grammar" style="--c:#2ecc40;--bg:#d5f5e3;--tc:#1e8449;">Grammar</button>
@@ -144,7 +136,8 @@
                 <div class="filter-group-title">Extra filters</div>
                 <div class="btn-row">
                     <button class="filter-btn" id="f-top80" style="--c:#d35400;--bg:#fdebd0;--tc:#9c640c;">Top 80 only</button>
-                    <button class="filter-btn" id="f-times" style="--c:#34495e;--bg:#eaf2f8;--tc:#2c3e50;">Times only</button>
+                    <button class="filter-btn" id="f-times" style="--c:#34495e;--bg:#eaf2f8;--tc:#2c3e50;">Times top 100</button>
+                    <button class="filter-btn" id="f-times50" style="--c:#34495e;--bg:#eaf2f8;--tc:#2c3e50;">Times top 50</button>
                     <button class="filter-btn" id="f-free" style="--c:#27ae60;--bg:#d5f5e3;--tc:#1e8449;">Free only</button>
                 </div>
             </div>
@@ -176,8 +169,8 @@
             <p>Schools ranked by combined <a href="https://www.ox.ac.uk/about/facts-and-figures/" target="_blank">Oxford</a> + <a href="https://www.undergraduate.study.cam.ac.uk/apply/statistics" target="_blank">Cambridge</a> offers (most recent published data). Larger dots = in the Top 80. Rank, offer count, and percentage shown in popup.</p>
 
             <h5>Sunday Times Parent Power 2027</h5>
-            <p>London entries from the full <a href="https://www.thetimes.com/best-schools-league-table" target="_blank" rel="noopener noreferrer">Parent Power tables</a>, including primary, secondary, IB, schools without sixth forms and sixth-form colleges. Secondary schools are shown by default; use School phase to see the other lists. “Times only” intersects with the other filters.</p>
-            <p>Popups distinguish each Times table and its national and London ranks from the unrelated Oxbridge ranking. Schools appearing in several lists have one marker. Exam results are percentages unless labelled otherwise; a dash means unavailable.</p>
+            <p>Only London schools ranked in the national top 100 of the <a href="https://www.thetimes.com/best-schools-league-table" target="_blank" rel="noopener noreferrer">Parent Power combined state and independent secondary table</a> are added from Times. “Times top 100” shows only those schools; “Times top 50” narrows to the national top 50. Both intersect with the other filters. Schools from the existing lists remain on the map.</p>
+            <p>Popups show the combined national rank separately from sector and London ranks and the unrelated Oxbridge ranking. Exam results are percentages unless labelled otherwise; a dash means unavailable.</p>
             <p>Times profiles require sign-in, so school-register data supplies addresses and ages instead. Each popup links to its detail source and snapshot date; older details may have changed. Missing fees and entry requirements are not estimated.</p>
 
             <h5>Completeness</h5>
@@ -264,7 +257,6 @@
             { name: "The London Oratory School", type: "state", gender: "boys", top80: true, free: true, entry: "11+", rank: 74, offers: 14, pct: "30%", lat: 51.48192572, lng: -0.19381283 },
             { name: "Twyford CofE High School", type: "state", gender: "coed", top80: true, free: true, entry: "11+", rank: 74, offers: 14, pct: "30%", lat: 51.50964913, lng: -0.27746729 },
             // === PARTIALLY-SELECTIVE - TOP 80 ===
-            { name: "Dame Alice Owen's School", type: "partial", gender: "coed", top80: true, free: true, entry: "11+, 16+", rank: 49, offers: 21, pct: "26%", lat: 51.6907827, lng: -0.20717022 },
             // === INDEPENDENT - TOP 80 ===
             { name: "Westminster School", type: "independent", gender: "coed", top80: true, free: false, entry: "13+, 16+", rank: 1, offers: 69, pct: "42%", fee: 46353, lat: 51.49822978, lng: -0.12788793, note: "Fully co-ed from 2028" },
             { name: "St Paul's School", type: "independent", gender: "boys", top80: true, free: false, entry: "13+, 16+", rank: 4, offers: 53, pct: "33%", fee: 37998, lat: 51.48851884, lng: -0.23885402 },
@@ -278,7 +270,6 @@
             { name: "James Allen's Girls' School", type: "independent", gender: "girls", top80: true, free: false, entry: "11+", rank: 45, offers: 21, pct: "43%", fee: 30438, lat: 51.45488642, lng: -0.08567381 },
             { name: "Alleyn's School", type: "independent", gender: "coed", top80: true, free: false, entry: "11+, 13+, 16+", rank: 46, offers: 21, pct: "35%", fee: 32490, lat: 51.45478127, lng: -0.08199341 },
             { name: "Hampton School", type: "independent", gender: "boys", top80: true, free: false, entry: "11+, 13+, 16+", rank: 61, offers: 17, pct: "20%", fee: 29916, lat: 51.42873326, lng: -0.37111051 },
-            { name: "Haberdashers' Boys' School", type: "independent", gender: "boys", top80: true, free: false, entry: "11+", rank: 64, offers: 16, pct: "29%", fee: 32487, lat: 51.65690005, lng: -0.31335243 },
             { name: "Trinity School, Croydon", type: "independent", gender: "coed", top80: true, free: false, entry: "11+, 13+, 16+", rank: 69, offers: 15, pct: "33%", fee: 30468, lat: 51.3650, lng: -0.0830 },
             { name: "Harrow School", type: "independent", gender: "boys", top80: true, free: false, entry: "13+, 16+", rank: 71, offers: 15, pct: "19%", fee: 63735, lat: 51.57228203, lng: -0.33738321, note: "Boarding only" },
             { name: "UCS Hampstead", type: "independent", gender: "boys", top80: true, free: false, entry: "11+, 16+", rank: 72, offers: 15, pct: "19%", fee: 32913, lat: 51.55350822, lng: -0.18108218, note: "Co-ed 6th form" },
@@ -314,18 +305,33 @@
             { name: "Archbishop Tenison's School", type: "partial", gender: "boys", top80: false, free: true, entry: "11+", lat: 51.483, lng: -0.116, note: "Weighted banding" },
         ];
 
+        const timesCombinedRanks = {
+            "102942": "1", "101162": "2", "100366": "3", "102257": "4", "136290": "5",
+            "102684": "6", "100369": "8", "102163": "9", "100076": "10", "102946": "11=",
+            "136621": "15", "100370": "16", "100003": "17", "102932": "18", "102692": "19",
+            "138051": "20", "100001": "21=", "100065": "21=", "100864": "24", "101676": "30",
+            "101072": "31", "102611": "32", "100863": "36", "102875": "38", "136615": "41",
+            "101693": "43", "100861": "48=", "136910": "48=", "101842": "51", "136787": "52",
+            "102245": "54", "102619": "55", "100202": "57", "101158": "58", "101954": "60",
+            "101837": "62", "100754": "64", "102162": "66=", "101071": "66=", "101161": "68",
+            "136798": "69", "101064": "72=", "140862": "83", "102453": "89", "102950": "99",
+            "102055": "100"
+        };
+
         function mergeTimesSchools(existing, timesData) {
             const merged = existing.map(s => ({ ...s, phase: 'secondary' }));
             const byName = new Map(merged.map(s => [s.name, s]));
             timesData.schools.forEach(s => {
+                const combinedRank = timesCombinedRanks[s.urn];
+                if (!combinedRank) return;
                 const match = byName.get(s.existingName);
                 if (match) {
                     Object.assign(match, {
-                        ...s, ...match, times: s.rankings,
+                        ...s, ...match, times: s.rankings, combinedRank,
                         phases: [...new Set([match.phase, ...(s.phases || [s.phase])])]
                     });
                 } else {
-                    const added = { ...s, top80: false, times: s.rankings };
+                    const added = { ...s, top80: false, times: s.rankings, combinedRank };
                     merged.push(added);
                 }
             });
@@ -344,6 +350,7 @@
         function timesPopup(school) {
             if (!school.times) return '';
             let html = '<p><strong>Sunday Times Parent Power ' + timesSchoolData.edition + '</strong></p>';
+            html += '<p><a href="https://www.thetimes.com/best-schools-league-table" target="_blank" rel="noopener noreferrer">Combined secondary table</a>: National #' + escapeHtml(school.combinedRank) + '</p>';
             school.times.forEach(ranking => {
                 const table = timesTables.get(ranking.table);
                 html += '<p><a href="' + escapeHtml(table.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(table.label) + '</a>: ';
@@ -388,17 +395,17 @@
 
         function getVisibleSchools() {
             const genderFilter = getActiveFilters('gender');
-            const phaseFilter = getActiveFilters('phase');
             const typeFilter = getActiveFilters('type');
             const top80Only = document.getElementById('f-top80').classList.contains('active');
             const timesOnly = document.getElementById('f-times').classList.contains('active');
+            const times50Only = document.getElementById('f-times50').classList.contains('active');
             const freeOnly = document.getElementById('f-free').classList.contains('active');
             return schools.map((s, i) => ({ ...s, _idx: i })).filter(s => {
                 if (!genderFilter.includes(s.gender)) return false;
-                if (!(s.phases || [s.phase]).some(phase => phaseFilter.includes(phase))) return false;
                 if (!typeFilter.includes(s.type)) return false;
                 if (top80Only && !s.top80) return false;
                 if (timesOnly && !s.times) return false;
+                if (times50Only && (!s.combinedRank || parseInt(s.combinedRank, 10) > 50)) return false;
                 if (freeOnly && !s.free) return false;
                 return true;
             });
@@ -455,10 +462,10 @@
         function saveFilters() {
             const state = {
                 gender: getActiveFilters('gender'),
-                phase: getActiveFilters('phase'),
                 type: getActiveFilters('type'),
                 top80: document.getElementById('f-top80').classList.contains('active'),
                 times: document.getElementById('f-times').classList.contains('active'),
+                times50: document.getElementById('f-times50').classList.contains('active'),
                 free: document.getElementById('f-free').classList.contains('active'),
                 prices: document.getElementById('f-prices').classList.contains('active'),
                 commute: document.getElementById('f-commute').classList.contains('active')
@@ -471,12 +478,13 @@
                 if (!raw) return;
                 const state = JSON.parse(raw);
                 document.querySelectorAll('.filter-btn[data-group]').forEach(btn => {
-                    const vals = state[btn.dataset.group] || (btn.dataset.group === 'phase' ? ['secondary'] : []);
+                    const vals = state[btn.dataset.group] || [];
                     btn.classList.toggle('active', vals.includes(btn.dataset.value));
                 });
                 if (state.top80) document.getElementById('f-top80').classList.add('active');
                 else document.getElementById('f-top80').classList.remove('active');
                 document.getElementById('f-times').classList.toggle('active', !!state.times);
+                document.getElementById('f-times50').classList.toggle('active', !!state.times50);
                 if (state.free) document.getElementById('f-free').classList.add('active');
                 else document.getElementById('f-free').classList.remove('active');
                 if (state.prices) document.getElementById('f-prices').classList.add('active');
@@ -499,7 +507,7 @@
             btn.addEventListener('click', () => { btn.classList.toggle('active'); updateAll(); });
         });
 
-        ['f-top80', 'f-times', 'f-free'].forEach(id => {
+        ['f-top80', 'f-times', 'f-times50', 'f-free'].forEach(id => {
             panelDiv.querySelector('#' + id).addEventListener('click', function() {
                 this.classList.toggle('active'); updateAll();
             });

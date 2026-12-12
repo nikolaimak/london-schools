@@ -36,26 +36,21 @@ Then copy the output JSON into index.html.
 retrieved on **11 December 2026**. It is loaded as a local script, so the map
 does not depend on scraping the Times at runtime.
 
-The public [Times tables](https://www.thetimes.com/best-schools-league-table)
-are embedded from `https://dlv.tnl-parent-power.gcpp.io/2027`. The snapshot
-reads the full tables, not just the landing page's top ten:
+The map adds only London schools in the national top 100 of the
+[Times combined state and independent secondary table](https://www.thetimes.com/best-schools-league-table).
+The `timesCombinedRanks` mapping in `../index.html` records their original
+national ranks, including ties. It was checked against the full public table
+embedded at `https://dlv.tnl-parent-power.gcpp.io/2027`. It contains 46 London
+schools; the top 50 filter uses the same national ranks, not a London-only
+re-ranking. Merchant Taylors' School, Northwood is outside London despite its
+Times location label and is excluded.
 
-- Greater London state secondary (`filterId=125`), independent (`135`) and
-  state primary (`145`) tables.
-- National specialist tables for state and independent IB, state schools with
-  no/new sixth forms, independent schools without sixth forms, sixth-form
-  colleges, and small primary schools, restricted to London.
-
-The regional source tables contain 89, 63 and 369 rows respectively.
-Merchant Taylors' School (Northwood), Holy Rood (Watford) and Queenborough
-are excluded because their register locations are outside London. The London
-Oratory School appears in both primary and secondary tables but has one marker
-and both phase memberships. Including the specialist tables, the snapshot has
-537 distinct London schools and 547 ranking memberships.
-
-Each school retains its table memberships, ranks (including ties), and
-table-specific exam results. A national rank is within its named table, not a
-rank shared between sectors or the Oxbridge Top 80.
+The original Times data file also retains other regional and specialist rows
+for reference, but they are not added to the map unless the school appears in
+the combined national top 100. Qualifying schools retain their other table
+memberships, ranks and exam results in their popups. A national sector rank is
+within its named table and is distinct from the combined rank and Oxbridge Top
+80 rank.
 
 Times school profiles require sign-in. Alternative school details come from
 DfE-derived school-register snapshots:
@@ -68,18 +63,20 @@ DfE-derived school-register snapshots:
 Snapshot dates and detail-source links are recorded per school. Older
 addresses and age ranges may have changed; missing fees and entry requirements
 are not inferred. London means London boroughs, not simply the postal town or
-postcode area. Existing schools outside London are retained, but do not gain
-Times membership from this import.
+postcode area. Schools from the existing lists remain on the map only if
+located in London.
 
-To refresh, read every row of each source table and match it to the school
-register by URN, reviewing name/location differences and renamed schools.
-Deduplicate by URN while retaining all rankings and phase memberships. Set
+To refresh, read the complete combined table through the national top 100,
+including ties, and match the London schools to the school register by URN,
+reviewing name/location differences and renamed schools. Update
+`timesCombinedRanks` to the new combined national ranks. Deduplicate by URN
+while retaining the applicable detailed rankings. Set
 `existingName` to the exact original map name for verified overlaps (including
 abbreviations such as NLCS and UCS Hampstead). Do not merge unrelated schools
 just because their names are similar, or replace the original Oxbridge fields
 with Times ranks. Update the edition, retrieval date, source counts and detail
 dates with the snapshot.
 
-The page defaults to secondary schools. Phase, gender, type, Times, Oxbridge
-and free-only filters intersect, and old saved filters default to secondary
-when no phase was previously stored.
+Gender, type, Times top 100, Times top 50, Oxbridge and free-only filters
+intersect. Times top 50 works independently of the Times top 100 toggle. Older
+saved filters remain usable.
